@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rishiraj Kumar — Full Stack Developer portfolio." />
+  <title>Rishiraj Kumar | Full Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#07111f;--panel:#0c1b2e;--panel2:#10243b;--text:#eaf4ff;--muted:#9db0c7;--blue:#31c5ff;--cyan:#63e4ff;--line:rgba(126,190,235,.16);--shadow:0 20px 60px rgba(0,0,0,.28)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{font-family:Inter, sans-serif;background:radial-gradient(ellipse at 80% 5%,rgba(0,139,255,.14),transparent 32%),radial-gradient(ellipse at 5% 45%,rgba(0,213,255,.08),transparent 30%),var(--bg);color:var(--text);line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(5,14,27,.84);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;font-family:"Space Grotesk",sans-serif;font-weight:700}
+    .brand-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(49,197,255,.55);border-radius:13px;color:var(--cyan);background:linear-gradient(145deg,rgba(49,197,255,.18),rgba(49,197,255,.03));box-shadow:0 0 24px rgba(49,197,255,.12)}
+    .brand small{display:block;color:var(--muted);font:500 10px Inter,sans-serif;letter-spacing:1.5px}
+    .nav-links{display:flex;align-items:center;gap:27px;color:#c1d0e1;font-size:13px;font-weight:600}
+    .nav-links a:hover{color:var(--cyan)}
+    .menu-btn{display:none;background:none;border:1px solid var(--line);color:white;border-radius:9px;padding:8px 11px;font-size:20px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:10px;font-weight:700;font-size:13px;border:1px solid transparent;transition:.25s;cursor:pointer}
+    .btn-primary{color:#04111d;background:linear-gradient(100deg,var(--blue),var(--cyan));box-shadow:0 8px 28px rgba(49,197,255,.2)}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 34px rgba(49,197,255,.3)}
+    .btn-outline{border-color:rgba(115,196,242,.32);background:rgba(12,31,52,.65);color:var(--text)}
+    .btn-outline:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-3px)}
+    .hero{min-height:670px;display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:48px;padding:75px 0 90px;position:relative}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid rgba(49,197,255,.35);border-radius:99px;background:rgba(49,197,255,.08);color:#b8edff;font-size:11px;letter-spacing:1.3px;font-weight:800}
+    .pulse{width:7px;height:7px;border-radius:50%;background:#42e6b4;box-shadow:0 0 12px #42e6b4}
+    h1{font:700 clamp(42px,6vw,70px)/1.08 "Space Grotesk",sans-serif;letter-spacing:-2.8px;margin:25px 0 18px}
+    h1 span,.gradient{background:linear-gradient(100deg,#38c9ff,#8ceaff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-lead{font-size:clamp(18px,2.3vw,24px);font-weight:600;color:#d6e7f8;max-width:590px}
+    .hero-copy{color:var(--muted);font-size:14px;max-width:540px;margin:15px 0 27px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+    .socials a{font-size:12px;color:#c8d8e8;border:1px solid var(--line);padding:9px 13px;border-radius:9px;background:rgba(12,27,46,.55)}
+    .socials a:hover{border-color:var(--blue);color:var(--cyan)}
+    .hero-art{position:relative;min-height:440px;display:grid;place-items:center}
+    .orb{position:absolute;width:350px;height:350px;border-radius:50%;background:radial-gradient(circle,rgba(0,180,255,.24),rgba(0,104,255,.08) 48%,transparent 70%);filter:blur(4px)}
+    .profile-card{position:relative;width:min(100%,390px);padding:28px;border-radius:24px;border:1px solid rgba(104,195,246,.27);background:linear-gradient(145deg,rgba(18,47,76,.92),rgba(8,22,39,.94));box-shadow:var(--shadow),0 0 55px rgba(0,157,255,.12);transform:rotate(2deg)}
+    .profile-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}
+    .avatar{width:112px;height:112px;margin:34px auto 20px;border-radius:32px;display:grid;place-items:center;font:700 42px "Space Grotesk";color:#dff8ff;background:linear-gradient(145deg,#0879b5,#142c53);border:1px solid rgba(113,220,255,.65);box-shadow:0 0 40px rgba(49,197,255,.2)}
+    .profile-card h2{text-align:center;font:700 24px "Space Grotesk"}
+    .profile-card>p{text-align:center;color:var(--cyan);font-size:12px;margin-top:5px}
+    .code-window{margin-top:27px;border:1px solid var(--line);border-radius:13px;background:#071321;padding:15px;font:12px/1.9 monospace;color:#b7d2e8}
+    .code-window .blue{color:#57d4ff}.code-window .green{color:#75e6b1}.code-window .pink{color:#e7a4ff}
+    .float-tag{position:absolute;padding:10px 14px;border:1px solid rgba(80,196,255,.28);border-radius:11px;background:#0b2036;color:#c8efff;font-size:12px;font-weight:700;box-shadow:var(--shadow)}
+    .tag-one{top:55px;right:-2px}.tag-two{bottom:58px;left:-18px}
+    section{padding:86px 0}
+    .section-head{margin-bottom:35px}
+    .kicker{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:800;text-transform:uppercase}
+    h2.section-title{font:700 clamp(30px,4vw,42px) "Space Grotesk";margin-top:8px;letter-spacing:-1px}
+    .section-desc{color:var(--muted);font-size:14px;max-width:650px;margin-top:10px}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .panel{padding:27px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(14,34,56,.88),rgba(9,23,40,.88));box-shadow:var(--shadow)}
+    .panel h3{font:600 19px "Space Grotesk";margin-bottom:12px}
+    .panel p{color:var(--muted);font-size:14px}
+    .facts{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:20px}
+    .fact{padding:14px;border-radius:12px;background:rgba(49,197,255,.06);border:1px solid rgba(49,197,255,.12)}
+    .fact strong{display:block;color:#e8f8ff;font-size:13px}.fact span{color:var(--muted);font-size:11px}
+    .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .skill{padding:18px;border:1px solid var(--line);border-radius:14px;background:rgba(12,29,49,.8);transition:.25s}
+    .skill:hover{transform:translateY(-5px);border-color:rgba(49,197,255,.55);box-shadow:0 12px 30px rgba(0,0,0,.2)}
+    .skill .symbol{font:700 20px "Space Grotesk";color:var(--cyan);margin-bottom:9px}
+    .skill strong{display:block;font-size:13px}.skill small{color:var(--muted);font-size:11px}
+    .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .project{padding:24px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,rgba(15,37,61,.9),rgba(8,21,37,.9))}
+    .project-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:rgba(49,197,255,.1);color:var(--cyan);font-size:21px;margin-bottom:17px}
+    .project h3{font:600 18px "Space Grotesk";margin-bottom:8px}.project p{font-size:13px;color:var(--muted)}
+    .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:17px}.chips span{font-size:10px;color:#bdeeff;padding:5px 9px;border-radius:99px;background:rgba(49,197,255,.08);border:1px solid rgba(49,197,255,.15)}
+    .edu{display:grid;grid-template-columns:22px 1fr;gap:17px;max-width:720px}
+    .timeline-dot{width:12px;height:12px;margin-top:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px var(--blue)}
+    .edu-card{padding:22px;border-left:2px solid rgba(49,197,255,.4);background:rgba(12,29,49,.55);border-radius:0 14px 14px 0}
+    .edu-card h3{font:600 18px "Space Grotesk"}.edu-card p{color:var(--muted);font-size:13px;margin-top:5px}
+    .contact{display:grid;grid-template-columns:1fr .9fr;gap:22px;align-items:stretch}
+    .contact-info{display:grid;gap:12px;margin-top:20px}
+    .contact-item{padding:13px 15px;border:1px solid var(--line);border-radius:11px;color:#d4e7f7;font-size:13px;background:rgba(4,17,31,.35)}
+    .contact-item span{color:var(--cyan);margin-right:10px}
+    .contact-note{display:flex;flex-direction:column;justify-content:center;min-height:220px}
+    .contact-note .big{font:700 30px "Space Grotesk";line-height:1.2}.contact-note p{color:var(--muted);font-size:13px;margin:13px 0 20px}
+    footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:11px;text-align:center}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
+    @media(max-width:850px){.nav-links{gap:14px}.nav-links a:not(.nav-cta){display:none}.hero{grid-template-columns:1fr;gap:15px;padding-top:65px}.hero-art{min-height:410px}.skills-grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:600px){.container{width:min(100% - 30px,1120px)}.nav{height:67px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:67px;left:0;right:0;padding:18px 22px 22px;background:#081626;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}.nav-links.open{display:flex}.nav-links a:not(.nav-cta){display:block}.nav-cta{text-align:center}.hero{min-height:auto;padding:58px 0 50px}h1{letter-spacing:-1.8px}.hero-art{min-height:370px}.profile-card{max-width:330px;padding:22px}.avatar{width:90px;height:90px}.tag-one{right:-3px;top:34px}.tag-two{left:-4px;bottom:35px}section{padding:62px 0}.about-grid,.contact,.project-grid{grid-template-columns:1fr}.skills-grid{grid-template-columns:repeat(2,1fr)}.facts{gap:9px}.panel{padding:21px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home"><span class="brand-mark">RK</span><span>RISHIRAJ KUMAR<small>FULL STACK DEVELOPER</small></span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact" class="btn btn-primary nav-cta">Contact Me ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container hero" id="home">
+    <div class="hero-content reveal">
+      <div class="eyebrow"><span class="pulse"></span> BCA STUDENT · OPEN TO OPPORTUNITIES</div>
+      <h1>Hi, I'm <span>Rishiraj Kumar.</span></h1>
+      <p class="hero-lead">I build modern, responsive web experiences.</p>
+      <p class="hero-copy">Aspiring Full Stack Developer currently pursuing BCA. I enjoy turning ideas into clean, user-friendly websites and continuously improving my development skills.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">Let's Connect ↗</a>
+        <a class="btn btn-outline" href="#projects">Explore Projects ↓</a>
+      </div>
+      <div class="socials">
+        <a href="#contact">✉ Email</a><a href="#contact">⌘ GitHub</a><a href="#contact">in LinkedIn</a>
+      </div>
+    </div>
+    <div class="hero-art reveal">
+      <div class="orb"></div>
+      <div class="profile-card">
+        <div class="profile-top"><span>✦ DEVELOPER PROFILE</span><span>● AVAILABLE</span></div>
+        <div class="avatar">RK</div>
+        <h2>Rishiraj Kumar</h2>
+        <p>Full Stack Developer · Fresher</p>
+        <div class="code-window">
+          <div><span class="pink">const</span> developer = {</div>
+          <div>&nbsp;&nbsp;name: <span class="green">'Rishiraj Kumar'</span>,</div>
+          <div>&nbsp;&nbsp;role: <span class="green">'Full Stack Developer'</span>,</div>
+          <div>&nbsp;&nbsp;learning: <span class="blue">'Every day'</span></div>
+          <div>};</div>
+        </div>
+      </div>
+      <div class="float-tag tag-one">⚡ Web Development</div>
+      <div class="float-tag tag-two">✧ Always Learning</div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-head reveal"><div class="kicker">Get to know me</div><h2 class="section-title">About <span class="gradient">Me</span></h2><p class="section-desc">A little introduction about my journey, interests and goals.</p></div>
+      <div class="about-grid">
+        <div class="panel reveal"><h3>Turning ideas into web experiences.</h3><p>I'm Rishiraj Kumar, a BCA student and aspiring Full Stack Developer from India. I have a foundation in HTML and CSS and am building my knowledge of JavaScript and modern frontend and backend technologies. My goal is to create useful projects, learn from practical experience and grow as a developer.</p></div>
+        <div class="panel reveal"><h3>Quick Overview</h3><div class="facts">
+          <div class="fact"><strong>BCA</strong><span>5th Semester</span></div><div class="fact"><strong>2027</strong><span>Expected Graduation</span></div>
+          <div class="fact"><strong>Full Stack</strong><span>Career Focus</span></div><div class="fact"><strong>India</strong><span>Based in</span></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-head reveal"><div class="kicker">What I work with</div><h2 class="section-title">My <span class="gradient">Skills</span></h2><p class="section-desc">Technologies I have worked with or am currently learning. Skill levels will grow with hands-on projects.</p></div>
+      <div class="skills-grid">
+        <div class="skill reveal"><div class="symbol">5</div><strong>HTML5</strong><small>Web structure</small></div>
+        <div class="skill reveal"><div class="symbol">#</div><strong>CSS3</strong><small>Styling & layouts</small></div>
+        <div class="skill reveal"><div class="symbol">JS</div><strong>JavaScript</strong><small>Programming</small></div>
+        <div class="skill reveal"><div class="symbol">B</div><strong>Bootstrap</strong><small>Responsive UI</small></div>
+        <div class="skill reveal"><div class="symbol">R</div><strong>React.js</strong><small>Currently learning</small></div>
+        <div class="skill reveal"><div class="symbol">N</div><strong>Node.js</strong><small>Currently learning</small></div>
+        <div class="skill reveal"><div class="symbol">Ex</div><strong>Express.js</strong><small>Currently learning</small></div>
+        <div class="skill reveal"><div class="symbol">DB</div><strong>MongoDB</strong><small>Currently learning</small></div>
+        <div class="skill reveal"><div class="symbol">SQL</div><strong>MySQL</strong><small>Database</small></div>
+        <div class="skill reveal"><div class="symbol">Py</div><strong>Python</strong><small>Programming</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-head reveal"><div class="kicker">What I've been building</div><h2 class="section-title">Featured <span class="gradient">Projects</span></h2><p class="section-desc">Add your real project links and screenshots here as you complete them.</p></div>
+      <div class="project-grid">
+        <article class="project reveal"><div class="project-icon">▣</div><h3>Responsive Portfolio Website</h3><p>A personal website to present my skills, education, projects and contact information with a responsive layout.</p><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></article>
+        <article class="project reveal"><div class="project-icon">⌕</div><h3>Web UI Practice Projects</h3><p>A collection of frontend practice work focused on page layouts, navigation bars, cards, forms and responsive design.</p><div class="chips"><span>HTML</span><span>CSS</span><span>Bootstrap</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container">
+      <div class="section-head reveal"><div class="kicker">My academic journey</div><h2 class="section-title">Education</h2></div>
+      <div class="edu reveal"><div class="timeline-dot"></div><div class="edu-card"><h3>Bachelor of Computer Applications (BCA)</h3><p>Currently pursuing · 5th Semester</p><p>Expected completion: 2027</p></div></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-head reveal"><div class="kicker">Say hello</div><h2 class="section-title">Let's Work <span class="gradient">Together</span></h2><p class="section-desc">I'm interested in learning opportunities, internships and fresher-level developer roles.</p></div>
+      <div class="contact">
+        <div class="panel reveal"><h3>Contact Details</h3><p>Replace the placeholders below with your real contact and profile links before publishing.</p><div class="contact-info">
+          <div class="contact-item"><span>✉</span> your.email@example.com</div>
+          <div class="contact-item"><span>⌘</span> github.com/your-username</div>
+          <div class="contact-item"><span>in</span> linkedin.com/in/your-profile</div>
+        </div></div>
+        <div class="panel contact-note reveal"><div class="big">Have a project<br><span class="gradient">in mind?</span></div><p>Let's connect, share ideas and build something useful together.</p><a class="btn btn-primary" href="mailto:your.email@example.com">Send an Email ↗</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>© <span id="year"></span> Rishiraj Kumar. Built with curiosity and code.</footer>
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+  }, {threshold: .12});
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
